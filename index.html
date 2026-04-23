@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barks &amp; Meows — Veterinary Clinic, Tayug</title>
+
+  <!-- ── Favicon ── -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232B1D0E'/><ellipse cx='16' cy='21.5' rx='5.5' ry='4.5' fill='%23C83232'/><ellipse cx='7.5' cy='14.5' rx='2.8' ry='3.4' transform='rotate(-20 7.5 14.5)' fill='%23C83232'/><ellipse cx='12' cy='11.5' rx='2.6' ry='3.2' transform='rotate(-6 12 11.5)' fill='%23C83232'/><ellipse cx='17.5' cy='11' rx='2.6' ry='3.2' transform='rotate(6 17.5 11)' fill='%23C83232'/><ellipse cx='22.5' cy='13.5' rx='2.8' ry='3.4' transform='rotate(22 22.5 13.5)' fill='%23C83232'/></svg>" />
+
+  <!-- ── OG / Social Meta ── -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://barks-and-meows.vercel.app/" />
+  <meta property="og:title"       content="Barks &amp; Meows — Veterinary Clinic" />
+  <meta property="og:description" content="Expert veterinary care in Tayug. Checkups, vaccines, dental, grooming &amp; 24/7 emergency. Book an appointment today!" />
+  <meta property="og:image"       content="https://barks-and-meows.vercel.app/barks_and_meows.png" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="Barks &amp; Meows — Veterinary Clinic" />
+  <meta name="twitter:description" content="Expert veterinary care in Tayug. Book online today!" />
+  <meta name="description"        content="Barks &amp; Meows Veterinary Clinic — expert pet care in Tayug, Pangasinan. General checkups, vaccines, dental, grooming and 24/7 emergency services." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #FAF6EF;
+      --sand:    #F0E8D5;
+      --tan:     #D9C9A8;
+      --brown:   #7C5C3A;
+      --dark:    #2B1D0E;
+      --red:     #C83232;
+      --accent:  #E8A830;
+      --white:   #FFFFFF;
+      --radius:  16px;
+      --px:      clamp(16px, 4vw, 40px);
+      --spy:     clamp(48px, 8vw, 80px);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--white);
+      border-bottom: 2px solid var(--tan);
+      padding: 10px var(--px);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .topbar-contacts { display: flex; gap: clamp(14px,3vw,28px); flex-wrap: wrap; align-items: center; }
+    .contact-item { display: flex; align-items: center; gap: 7px; font-size: clamp(12px,1.5vw,13px); font-weight: 700; color: var(--dark); }
+    .contact-item .label { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--brown); display: block; }
+    .contact-icon { width: 30px; height: 30px; background: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { width: 14px; height: 14px; fill: var(--white); }
+    .topbar-logo img { height: clamp(38px,5vw,52px); display: block; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--white);
+      border-bottom: 3px solid var(--tan);
+      padding: 0 var(--px);
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      min-height: 58px;
+    }
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links a {
+      display: block; padding: 18px clamp(12px,2vw,22px);
+      font-weight: 700; font-size: clamp(12px,1.4vw,14px);
+      color: var(--dark); text-decoration: none;
+      position: relative; transition: color .2s; white-space: nowrap;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 12px; right: 12px;
+      height: 3px; background: var(--red); border-radius: 2px 2px 0 0;
+      transform: scaleX(0); transition: transform .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 10px; z-index: 200; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--dark); border-radius: 2px; transition: .25s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    .btn-login { background: var(--dark); color: var(--white); border: none; padding: 10px clamp(14px,2vw,22px); border-radius: 8px; font-family: 'Nunito',sans-serif; font-weight: 800; font-size: clamp(12px,1.3vw,13px); cursor: pointer; transition: background .2s, transform .15s; white-space: nowrap; flex-shrink: 0; }
+    .btn-login:hover { background: var(--red); transform: translateY(-1px); }
+
+    /* ── HOURS BAR ── */
+    .hours-bar {
+      background: var(--dark);
+      color: var(--tan);
+      padding: 10px var(--px);
+      display: flex; align-items: center; justify-content: center;
+      gap: clamp(16px,3vw,40px);
+      flex-wrap: wrap;
+      font-size: clamp(11px,1.3vw,13px);
+      font-weight: 700;
+    }
+    .hours-item { display: flex; align-items: center; gap: 7px; }
+    .hours-item .hi-icon { font-size: 15px; }
+    .hours-open { color: #6EE7A0; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: rgba(110,231,160,.15); border: 1px solid rgba(110,231,160,.3); border-radius: 20px; padding: 2px 10px; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--sand); position: relative;
+      min-height: clamp(380px,55vw,480px);
+      display: flex; align-items: center; overflow: hidden;
+      padding: clamp(32px,5vw,40px) var(--px);
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 120%,rgba(217,201,168,.6) 0%,transparent 70%),
+                  radial-gradient(ellipse 40% 50% at 80% 30%,rgba(232,168,48,.12) 0%,transparent 60%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; text-align: center; width: 100%; max-width: 600px; margin: 0 auto; animation: fadeUp .8s ease both; padding: 0 clamp(0px,12vw,80px); }
+    .hero-eyebrow { font-size: clamp(9px,1.1vw,11px); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; display: block; }
+    .hero h1 { font-family: 'Fredoka One',cursive; font-size: clamp(30px,5.5vw,64px); line-height: 1.05; color: var(--dark); margin-bottom: 14px; }
+    .hero p { font-size: clamp(13px,1.6vw,16px); line-height: 1.65; color: var(--brown); max-width: 440px; margin: 0 auto 28px; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary { background: var(--red); color: var(--white); border: none; padding: clamp(11px,1.5vw,14px) clamp(22px,3vw,32px); border-radius: var(--radius); font-family: 'Nunito',sans-serif; font-weight: 800; font-size: clamp(13px,1.5vw,15px); cursor: pointer; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 16px rgba(200,50,50,.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,50,50,.4); }
+    .btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--tan); padding: clamp(11px,1.5vw,14px) clamp(22px,3vw,32px); border-radius: var(--radius); font-family: 'Nunito',sans-serif; font-weight: 800; font-size: clamp(13px,1.5vw,15px); cursor: pointer; transition: border-color .15s; }
+    .btn-outline:hover { border-color: var(--dark); }
+
+    .hero-pets { position: absolute; bottom: 0; display: flex; align-items: flex-end; pointer-events: none; z-index: 1; }
+    .hero-pets.left  { left: 0; }
+    .hero-pets.right { right: 0; }
+    .hero-pets img { height: clamp(140px,22vw,300px); width: auto; object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 24px rgba(0,0,0,.1)); animation: floatPet 4s ease-in-out infinite; }
+    .hero-pets.right img { animation-delay: 1.5s; }
+
+    /* ── FEATURE CARDS ── */
+    .features { background: var(--sand); padding: 0 var(--px) clamp(40px,6vw,60px); }
+    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(14px,2vw,20px); max-width: 1100px; margin: 0 auto; }
+    .feature-card { background: var(--cream); border: 2px solid var(--tan); border-radius: var(--radius); padding: clamp(20px,2.5vw,30px) clamp(16px,2vw,28px); text-align: center; transition: transform .2s, box-shadow .2s; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.08); }
+    .feature-icon { width: clamp(44px,5vw,54px); height: clamp(44px,5vw,54px); background: var(--dark); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .feature-icon svg { width: clamp(20px,2.5vw,26px); height: clamp(20px,2.5vw,26px); fill: var(--white); }
+    .feature-card h3 { font-family: 'Fredoka One',cursive; font-size: clamp(16px,2vw,20px); letter-spacing: .03em; margin-bottom: 8px; color: var(--dark); }
+    .feature-card p { font-size: clamp(12px,1.3vw,14px); line-height: 1.6; color: var(--brown); }
+    .feature-link { display: inline-block; margin-top: 12px; font-size: clamp(11px,1.2vw,13px); font-weight: 800; color: var(--red); text-decoration: none; }
+    .feature-link:hover { text-decoration: underline; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--white); padding: var(--spy) var(--px); }
+    .section-header { text-align: center; margin-bottom: clamp(32px,5vw,52px); }
+    .section-label { font-size: clamp(10px,1.1vw,11px); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 10px; }
+    .section-header h2 { font-family: 'Fredoka One',cursive; font-size: clamp(26px,4vw,44px); color: var(--dark); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(clamp(140px,18vw,200px),1fr)); gap: clamp(12px,2vw,20px); max-width: 1100px; margin: 0 auto; }
+    .service-item { background: var(--cream); border: 2px solid var(--tan); border-radius: var(--radius); padding: clamp(18px,2.5vw,24px) clamp(14px,2vw,20px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; transition: transform .2s, border-color .2s; cursor: pointer; }
+    .service-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .service-emoji { font-size: clamp(28px,3.5vw,36px); }
+    .service-item h4 { font-family: 'Fredoka One',cursive; font-size: clamp(14px,1.7vw,17px); color: var(--dark); }
+    .service-item p { font-size: clamp(11px,1.3vw,13px); color: var(--brown); line-height: 1.5; }
+
+    /* ── TEAM ── */
+    .team { background: var(--sand); padding: var(--spy) var(--px); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: clamp(20px,3vw,32px); max-width: 800px; margin: 0 auto; }
+    .team-card { background: var(--cream); border-radius: var(--radius); overflow: hidden; border: 2px solid var(--tan); text-align: center; transition: transform .2s, box-shadow .2s; }
+    .team-card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,.1); }
+    .team-photo { width: 100%; height: clamp(220px,30vw,320px); object-fit: cover; object-position: top; background: var(--tan); display: block; }
+    .team-info { padding: clamp(16px,2.5vw,22px) clamp(16px,2vw,20px); }
+    .team-info h3 { font-family: 'Fredoka One',cursive; font-size: clamp(18px,2.2vw,22px); color: var(--dark); margin-bottom: 4px; }
+    .team-info .role { font-size: clamp(11px,1.2vw,13px); font-weight: 700; color: var(--red); letter-spacing: .05em; text-transform: uppercase; }
+    .team-info p { margin-top: 8px; font-size: clamp(12px,1.3vw,13px); color: var(--brown); line-height: 1.6; }
+
+    /* ── LOCATION ── */
+    .location { background: var(--white); padding: var(--spy) var(--px); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,4vw,48px); max-width: 1100px; margin: 0 auto; align-items: center; }
+    .location-info { display: flex; flex-direction: column; gap: 20px; }
+    .loc-item { display: flex; gap: 14px; align-items: flex-start; }
+    .loc-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--sand); border: 2px solid var(--tan); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .loc-text strong { display: block; font-size: clamp(13px,1.5vw,15px); color: var(--dark); margin-bottom: 3px; }
+    .loc-text span { font-size: clamp(12px,1.3vw,13px); color: var(--brown); line-height: 1.6; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .hours-table tr td { font-size: clamp(11px,1.2vw,13px); padding: 3px 0; color: var(--brown); }
+    .hours-table tr td:first-child { font-weight: 700; color: var(--dark); width: 140px; }
+    .hours-table .today td { color: var(--red); font-weight: 800; }
+    .map-embed { border-radius: var(--radius); overflow: hidden; border: 2px solid var(--tan); height: clamp(280px,35vw,380px); background: var(--sand); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
+    .map-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--cream); padding: var(--spy) var(--px); overflow: hidden; }
+    .reviews-carousel { position: relative; max-width: 1100px; margin: 0 auto; }
+    .reviews-track-wrapper { overflow: hidden; border-radius: var(--radius); }
+    .reviews-track { display: flex; gap: clamp(14px,2vw,24px); transition: transform .45s cubic-bezier(.4,0,.2,1); will-change: transform; }
+    .review-card { background: var(--white); border: 2px solid var(--tan); border-radius: var(--radius); padding: clamp(20px,2.5vw,28px); flex: 0 0 calc((100% - clamp(28px,4vw,48px)) / 3); min-width: 0; display: flex; flex-direction: column; gap: 12px; transition: box-shadow .2s, border-color .2s; }
+    .review-card:hover { box-shadow: 0 10px 36px rgba(0,0,0,.08); border-color: var(--accent); }
+    .review-stars { color: var(--accent); font-size: clamp(14px,1.8vw,18px); letter-spacing: 2px; }
+    .review-text { font-size: clamp(12px,1.35vw,14px); line-height: 1.65; color: var(--brown); flex: 1; font-style: italic; }
+    .review-text::before { content: '\201C'; }
+    .review-text::after  { content: '\201D'; }
+    .review-author { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .review-avatar { width: clamp(36px,4vw,42px); height: clamp(36px,4vw,42px); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: clamp(16px,2vw,20px); flex-shrink: 0; }
+    .review-name { font-weight: 800; font-size: clamp(12px,1.3vw,14px); color: var(--dark); }
+    .review-pet { font-size: clamp(10px,1.1vw,12px); color: var(--brown); }
+    .review-badge { display: inline-block; background: var(--sand); border: 1px solid var(--tan); border-radius: 20px; padding: 3px 10px; font-size: clamp(9px,1vw,11px); font-weight: 700; color: var(--brown); text-transform: uppercase; letter-spacing: .06em; align-self: flex-start; }
+    .reviews-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+    .reviews-nav button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--tan); background: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s; font-size: 18px; color: var(--dark); }
+    .reviews-nav button:hover { background: var(--dark); border-color: var(--dark); color: var(--white); }
+    .reviews-nav button:disabled { opacity: .35; cursor: default; pointer-events: none; }
+    .reviews-dots { display: flex; gap: 7px; }
+    .reviews-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--tan); cursor: pointer; transition: background .2s, transform .2s; }
+    .reviews-dots span.active { background: var(--dark); transform: scale(1.3); }
+
+    /* ── DONATIONS ── */
+    .donations { background: var(--sand); padding: var(--spy) var(--px); }
+    .donations-intro p { font-size: clamp(13px,1.5vw,15px); color: var(--brown); line-height: 1.7; margin-top: 12px; }
+    .donations-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(14px,2vw,24px); max-width: 1100px; margin: 0 auto 40px; }
+    .donation-card { background: var(--cream); border: 2px solid var(--tan); border-radius: var(--radius); padding: clamp(22px,3vw,32px) clamp(18px,2.5vw,28px); display: flex; flex-direction: column; gap: 14px; transition: transform .2s, box-shadow .2s, border-color .2s; position: relative; overflow: hidden; }
+    .donation-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--tan); transition: background .2s; }
+    .donation-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,.09); border-color: var(--accent); }
+    .donation-card:hover::before { background: var(--accent); }
+    .donation-card.featured { border-color: var(--red); }
+    .donation-card.featured::before { background: var(--red); }
+    .donation-badge-top { position: absolute; top: 14px; right: 14px; background: var(--red); color: var(--white); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+    .donation-emoji { font-size: clamp(32px,4vw,44px); }
+    .donation-card h3 { font-family: 'Fredoka One',cursive; font-size: clamp(18px,2.2vw,22px); color: var(--dark); line-height: 1.2; }
+    .donation-card p { font-size: clamp(12px,1.3vw,14px); color: var(--brown); line-height: 1.6; flex: 1; }
+    .donation-goal { background: var(--sand); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .donation-goal-labels { display: flex; justify-content: space-between; font-size: clamp(11px,1.2vw,12px); font-weight: 700; }
+    .donation-goal-labels .raised { color: var(--dark); }
+    .donation-goal-labels .goal   { color: var(--brown); }
+    .progress-bar { height: 8px; background: var(--tan); border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg,var(--accent),var(--red)); transition: width 1s cubic-bezier(.4,0,.2,1); width: 0%; }
+    .donation-card.featured .progress-fill { background: linear-gradient(90deg,var(--red),#a01f1f); }
+    .donation-pct { font-size: clamp(10px,1.1vw,11px); color: var(--brown); font-weight: 700; }
+    .btn-donate { background: var(--dark); color: var(--white); border: none; padding: clamp(10px,1.4vw,13px) 20px; border-radius: 10px; font-family: 'Nunito',sans-serif; font-weight: 800; font-size: clamp(12px,1.3vw,14px); cursor: pointer; transition: background .2s, transform .15s; width: 100%; margin-top: 4px; }
+    .btn-donate:hover { background: var(--red); transform: translateY(-1px); }
+    .donation-card.featured .btn-donate { background: var(--red); }
+    .donation-card.featured .btn-donate:hover { background: #a01f1f; }
+    .donations-total { background: var(--dark); border-radius: var(--radius); padding: clamp(20px,3vw,28px) clamp(20px,3vw,32px); max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .donations-total-text h4 { font-family: 'Fredoka One',cursive; font-size: clamp(20px,2.5vw,26px); color: var(--white); margin-bottom: 4px; }
+    .donations-total-text p { font-size: clamp(12px,1.3vw,14px); color: var(--tan); }
+    .donations-total-stat { text-align: right; }
+    .donations-total-stat .big-num { font-family: 'Fredoka One',cursive; font-size: clamp(28px,3.5vw,42px); color: var(--accent); display: block; line-height: 1; }
+    .donations-total-stat .sub { font-size: clamp(11px,1.2vw,13px); color: var(--tan); font-weight: 600; }
+
+    /* ── CTA ── */
+    .cta { background: var(--dark); padding: var(--spy) var(--px); text-align: center; position: relative; overflow: hidden; }
+    .cta::before { content: '🐾'; position: absolute; font-size: clamp(100px,15vw,200px); opacity: .04; top: -20px; right: -20px; }
+    .cta::after  { content: '🐾'; position: absolute; font-size: clamp(80px,12vw,160px); opacity: .04; bottom: -20px; left: -10px; }
+    .cta h2 { font-family: 'Fredoka One',cursive; font-size: clamp(24px,4vw,48px); color: var(--white); margin-bottom: 14px; }
+    .cta p  { color: var(--tan); font-size: clamp(13px,1.6vw,16px); max-width: 480px; margin: 0 auto 28px; line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer { background: #1A0F06; padding: clamp(36px,5vw,48px) var(--px) clamp(20px,3vw,28px); color: var(--tan); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: clamp(24px,4vw,40px); max-width: 1100px; margin: 0 auto clamp(28px,4vw,40px); }
+    .footer-brand img { height: 44px; filter: brightness(10); margin-bottom: 14px; }
+    .footer-brand p { font-size: clamp(12px,1.3vw,13px); line-height: 1.7; max-width: 280px; }
+    footer h5 { font-family: 'Fredoka One',cursive; font-size: clamp(14px,1.7vw,16px); color: var(--white); margin-bottom: 12px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 7px; }
+    footer ul li a { color: var(--tan); text-decoration: none; font-size: clamp(12px,1.3vw,13px); transition: color .2s; }
+    footer ul li a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; text-align: center; font-size: 12px; color: rgba(255,255,255,.3); max-width: 1100px; margin: 0 auto; }
+
+    /* ── FLOATING BOOK BTN (mobile) ── */
+    .fab-book {
+      display: none;
+      position: fixed;
+      bottom: 24px; right: 20px;
+      z-index: 90;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-family: 'Nunito',sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(200,50,50,.45);
+      transition: transform .2s, box-shadow .2s, opacity .3s;
+      animation: fadeUp .5s ease both;
+    }
+    .fab-book:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 32px rgba(200,50,50,.5); }
+    .fab-book.hidden { opacity: 0; pointer-events: none; }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed;
+      bottom: 24px; left: 20px;
+      z-index: 90;
+      width: 44px; height: 44px;
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      transition: opacity .3s, transform .2s;
+      opacity: 0; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { transform: translateY(-2px); background: var(--red); }
+
+    /* ══════════════════════════════════
+       MODALS
+    ══════════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%; max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: clamp(24px,4vw,36px);
+      position: relative;
+      transform: translateY(24px) scale(.97);
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 32px 80px rgba(0,0,0,.25);
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 32px; height: 32px;
+      border-radius: 50%; border: none;
+      background: var(--sand); color: var(--dark);
+      font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: var(--tan); }
+
+    .modal-icon { font-size: 40px; margin-bottom: 8px; text-align: center; }
+    .modal h2 { font-family: 'Fredoka One',cursive; font-size: clamp(22px,3vw,28px); color: var(--dark); margin-bottom: 6px; text-align: center; }
+    .modal .modal-sub { font-size: 13px; color: var(--brown); text-align: center; margin-bottom: 24px; line-height: 1.5; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 800; color: var(--dark); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 14px;
+      border: 2px solid var(--tan); border-radius: 10px;
+      font-family: 'Nunito',sans-serif; font-size: 14px; color: var(--dark);
+      background: var(--cream); outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--red); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-error { font-size: 11px; color: var(--red); font-weight: 700; margin-top: 4px; display: none; }
+    .form-group.has-error input,
+    .form-group.has-error select { border-color: var(--red); }
+    .form-group.has-error .form-error { display: block; }
+
+    .modal-submit { width: 100%; margin-top: 8px; padding: 14px; font-size: 15px; }
+
+    .modal-success { text-align: center; padding: 20px 0; }
+    .modal-success .success-icon { font-size: 56px; margin-bottom: 12px; }
+    .modal-success h3 { font-family: 'Fredoka One',cursive; font-size: 24px; color: var(--dark); margin-bottom: 8px; }
+    .modal-success p { font-size: 14px; color: var(--brown); line-height: 1.6; }
+
+    /* Donate amount picker */
+    .amount-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 4px; }
+    .amount-btn { padding: 10px 6px; border: 2px solid var(--tan); border-radius: 10px; background: var(--cream); font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 13px; color: var(--dark); cursor: pointer; transition: border-color .2s, background .2s; text-align: center; }
+    .amount-btn:hover, .amount-btn.selected { border-color: var(--red); background: #FFF0F0; color: var(--red); }
+    .gcash-box { background: var(--sand); border: 2px solid var(--tan); border-radius: 12px; padding: 16px; text-align: center; margin-top: 4px; }
+    .gcash-box .gcash-num { font-family: 'Fredoka One',cursive; font-size: 22px; color: var(--dark); letter-spacing: 2px; }
+    .gcash-box .gcash-name { font-size: 12px; color: var(--brown); margin-top: 2px; }
+    .gcash-box .gcash-label { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; display: block; }
+
+    /* Login tabs */
+    .auth-tabs { display: flex; border-bottom: 2px solid var(--tan); margin-bottom: 20px; }
+    .auth-tab { flex: 1; padding: 12px; text-align: center; font-weight: 800; font-size: 14px; color: var(--brown); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: color .2s, border-color .2s; }
+    .auth-tab.active { color: var(--red); border-color: var(--red); }
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+
+    /* ══ ANIMATIONS ══ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatPet {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (min-width: 1200px) {
+      .features-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2,1fr); max-width: 640px; }
+      .feature-card:nth-child(3) { grid-column: 1/-1; max-width: 320px; margin: 0 auto; width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+      .services-grid { grid-template-columns: repeat(3,1fr); }
+      .team-grid { grid-template-columns: repeat(2,1fr); max-width: 640px; }
+      .hero { padding-bottom: clamp(180px,26vw,220px); }
+      .review-card { flex: 0 0 calc((100% - clamp(14px,2vw,24px)) / 2); }
+      .donations-grid { grid-template-columns: repeat(2,1fr); }
+      .donations-total { flex-direction: column; text-align: center; }
+      .donations-total-stat { text-align: center; }
+      .location-grid { grid-template-columns: 1fr; }
+      .fab-book { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .topbar { flex-direction: column; align-items: center; padding: 12px var(--px); }
+      .topbar-logo { order: -1; }
+      .topbar-contacts { justify-content: center; }
+      .hamburger { display: flex; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 58px; left: 0; right: 0; background: var(--white); border-top: 2px solid var(--tan); border-bottom: 2px solid var(--tan); padding: 8px 0; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 24px; border-bottom: 1px solid var(--sand); font-size: 14px; }
+      .nav-links a::after { display: none; }
+      .nav-links li:last-child a { border-bottom: none; }
+      .hero { padding: clamp(28px,5vw,40px) var(--px) clamp(160px,28vw,200px); min-height: unset; }
+      .hero-content { padding: 0; }
+      .features-grid { grid-template-columns: 1fr; max-width: 460px; }
+      .feature-card:nth-child(3) { grid-column: auto; max-width: none; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .team-grid { grid-template-columns: 1fr; max-width: 360px; }
+      .team-photo { height: clamp(200px,50vw,280px); }
+      .review-card { flex: 0 0 100%; }
+      .donations-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-brand { grid-column: auto; }
+      .footer-brand p { max-width: 100%; }
+      .hours-bar { gap: 10px; }
+      .amount-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 480px) {
+      .contact-item:last-child { display: none; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 260px; text-align: center; }
+      .services-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .service-item { padding: 16px 12px; }
+      .cta h2 { font-size: clamp(22px,6vw,32px); }
+    }
+    @media (max-width: 360px) {
+      .topbar-contacts { flex-direction: column; gap: 8px; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .feature-card:hover, .service-item:hover, .team-card:hover { transform: none; box-shadow: none; }
+      .btn-primary:hover, .btn-outline:hover, .btn-login:hover { transform: none; }
+      .nav-links a::after { display: none; }
+      .btn-primary, .btn-outline, .btn-login { min-height: 44px; }
+      footer ul li a { padding: 4px 0; display: inline-block; }
+    }
+    @media print {
+      .hamburger, .btn-login, .hero-pets, .fab-book, .back-top, .modal-overlay { display: none !important; }
+      nav { position: static; box-shadow: none; }
+      .hero { min-height: auto; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-contacts">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div><span class="label">Appointments</span>(09) 253 474 658</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" style="background:var(--red)">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div><span class="label" style="color:var(--red)">Emergency Hotline</span>(09) 928 932 392</div>
+      </div>
+    </div>
+    <div class="topbar-logo">
+      <img src="barks_and_meows.png" alt="Barks &amp; Meows Veterinary Clinic" />
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about"     data-section="about">About Us</a></li>
+      <li><a href="#services"  data-section="services">Services</a></li>
+      <li><a href="#reviews"   data-section="reviews">Reviews</a></li>
+      <li><a href="#donations" data-section="donations">Donations</a></li>
+      <li><a href="#location"  data-section="location">Location</a></li>
+    </ul>
+    <button class="btn-login" id="loginBtn">Log In / Sign Up</button>
+  </nav>
+
+  <!-- HOURS BAR -->
+  <div class="hours-bar">
+    <div class="hours-item"><span class="hi-icon">🕗</span><span id="hoursStatus">Mon–Sat: 8:00 AM – 6:00 PM</span><span class="hours-open" id="openBadge">Open Now</span></div>
+    <div class="hours-item"><span class="hi-icon">📍</span><span>P. Burgos St, Tayug, Pangasinan</span></div>
+    <div class="hours-item"><span class="hi-icon">🚨</span><span>24/7 Emergency: (09) 928 932 392</span></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <div class="hero-pets left"><img src="width_412.webp" alt="Dog" /></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Barks &amp; Meows Veterinary Clinic</span>
+      <h1>You Got a Friend in Me</h1>
+      <p>Providing expert veterinary care that keeps tails wagging, paws healthy, and families confident their beloved pets are in the best hands.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" id="heroBookBtn">Book Appointment</button>
+        <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-pets right"><img src="width_412__1_.webp" alt="Cat" /></div>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="features">
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Pet Portal</h3>
+        <p>Keep your pet records safe, accessible, and organized in one place.</p>
+        <a href="#" class="feature-link">Access Portal →</a>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:var(--red)">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+        </div>
+        <h3>Pet Health Care</h3>
+        <p>Tips for fur parents to ensure your furry friends are safe everywhere they go.</p>
+        <a href="#" class="feature-link">Read Tips →</a>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:var(--accent)">
+          <svg viewBox="0 0 24 24" fill="var(--dark)"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <h3>Pet Wellness</h3>
+        <p>Keep track of your fur babies' diets. Not sure which foods are safe? We have the full list.</p>
+        <a href="#" class="feature-link">View List →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header reveal">
+      <span class="section-label">What We Offer</span>
+      <h2>Our Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-item reveal" onclick="openBooking('General Check-up')">
+        <div class="service-emoji">🩺</div>
+        <h4>General Check-ups</h4>
+        <p>Routine wellness exams to keep your pet in peak condition.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1" onclick="openBooking('Vaccination')">
+        <div class="service-emoji">💉</div>
+        <h4>Vaccinations</h4>
+        <p>Core and lifestyle vaccines tailored to your pet's needs.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-2" onclick="openBooking('Dental Care')">
+        <div class="service-emoji">🦷</div>
+        <h4>Dental Care</h4>
+        <p>Professional cleanings and dental health assessments.</p>
+      </div>
+      <div class="service-item reveal" onclick="openBooking('Grooming')">
+        <div class="service-emoji">🛁</div>
+        <h4>Grooming</h4>
+        <p>Full grooming services to keep your pets looking fresh.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1" onclick="openBooking('Emergency Care')">
+        <div class="service-emoji">🚨</div>
+        <h4>Emergency Care</h4>
+        <p>24/7 emergency services when your pet needs urgent help.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="section-header reveal">
+      <span class="section-label">Meet the Team</span>
+      <h2>Our Veterinarians</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <img src="width_500.png" alt="Dr. Karen" class="team-photo" />
+        <div class="team-info">
+          <h3>Dr. Karen</h3>
+          <span class="role">Lead Veterinarian</span>
+          <p>Specializing in feline care and internal medicine with over 8 years of experience.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <img src="width_333.webp" alt="Dr. Abegail" class="team-photo" />
+        <div class="team-info">
+          <h3>Dr. Abegail</h3>
+          <span class="role">Senior Veterinarian</span>
+          <p>Expert in canine health, surgery, and preventative care with a passion for golden retrievers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="section-header reveal">
+      <span class="section-label">Happy Pet Parents</span>
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="reviews-carousel reveal">
+      <div class="reviews-track-wrapper">
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+      <div class="reviews-nav">
+        <button id="reviewPrev" aria-label="Previous">&#8592;</button>
+        <div class="reviews-dots" id="reviewsDots"></div>
+        <button id="reviewNext" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATIONS -->
+  <section class="donations" id="donations">
+    <div class="donations-intro section-header reveal">
+      <span class="section-label">Make a Difference</span>
+      <h2>Support Our Furry Friends</h2>
+      <p>Your donations help us care for rescued, stray, and underprivileged pets who need medical attention but have no one to pay for it.</p>
+    </div>
+    <div class="donations-grid reveal" id="donationsGrid"></div>
+    <div class="donations-total reveal">
+      <div class="donations-total-text">
+        <h4>🐾 Total Community Impact</h4>
+        <p>Raised across all active campaigns this year</p>
+      </div>
+      <div class="donations-total-stat">
+        <span class="big-num" id="totalRaised">₱0</span>
+        <span class="sub">from <span id="totalDonors">0</span> generous donors</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="location">
+    <div class="section-header reveal">
+      <span class="section-label">Find Us</span>
+      <h2>Clinic Hours &amp; Location</h2>
+    </div>
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="loc-item reveal">
+          <div class="loc-icon">📍</div>
+          <div class="loc-text">
+            <strong>Address</strong>
+            <span>P. Burgos Street, Tayug<br>Pangasinan, Philippines 2445</span>
+          </div>
+        </div>
+        <div class="loc-item reveal reveal-delay-1">
+          <div class="loc-icon">🕗</div>
+          <div class="loc-text">
+            <strong>Clinic Hours</strong>
+            <table class="hours-table" id="hoursTable">
+              <tr><td>Monday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Tuesday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Wednesday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Thursday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Saturday</td><td>8:00 AM – 4:00 PM</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="loc-item reveal reveal-delay-2">
+          <div class="loc-icon">📞</div>
+          <div class="loc-text">
+            <strong>Contact</strong>
+            <span>Appointments: (09) 253 474 658<br>Emergency: (09) 928 932 392<br>Email: hello@barksandmeows.com</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-embed reveal">
+        <!-- Static map placeholder — replace src with a real Google Maps embed URL -->
+        <iframe
+          title="Barks and Meows location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31520.123456789!2d120.7285!3d15.9667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3391a1b2c3d4e5f6%3A0xfedcba9876543210!2sTayug%2C%20Pangasinan!5e0!3m2!1sen!2sph!4v1700000000001"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2 class="reveal">Ready to Book an Appointment?</h2>
+    <p class="reveal reveal-delay-1">Your pet deserves the best care. Reach out to us today and let our team give them the love and attention they need.</p>
+    <button class="btn-primary reveal reveal-delay-2" id="ctaBookBtn" style="font-size:clamp(14px,1.6vw,16px);padding:clamp(13px,1.8vw,16px) clamp(28px,3.5vw,40px);">Book Now</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="barks_and_meows.png" alt="Barks &amp; Meows" />
+        <p>Providing expert veterinary care with love, compassion, and expertise. Because your pets are family too.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#donations">Donations</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:09253474658">📞 (09) 253 474 658</a></li>
+          <li><a href="tel:09289323922">🚨 (09) 928 932 392</a></li>
+          <li><a href="mailto:hello@barksandmeows.com">✉️ hello@barksandmeows.com</a></li>
+          <li><a href="#location">📍 Tayug, Pangasinan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Barks &amp; Meows Veterinary Clinic. All rights reserved. 
+      (NOTE THAT SOME INFORMATIONS ARE NOT REAL. DEV - YUAN)
+    </div>
+  </footer>
+
+  <!-- FLOATING BOOK BUTTON (mobile) -->
+  <button class="fab-book" id="fabBook">🐾 Book Now</button>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <!-- ══════════ BOOKING MODAL ══════════ -->
+  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-label="Book Appointment">
+    <div class="modal">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div id="bookingForm">
+        <div class="modal-icon">📅</div>
+        <h2>Book an Appointment</h2>
+        <p class="modal-sub">Fill in the details below and we'll confirm your slot within a few hours.</p>
+        <div class="form-row">
+          <div class="form-group" id="fg-name">
+            <label>Your Name</label>
+            <input type="text" id="b-name" placeholder="e.g. Juan dela Cruz" />
+            <span class="form-error">Please enter your name.</span>
+          </div>
+          <div class="form-group" id="fg-phone">
+            <label>Phone Number</label>
+            <input type="tel" id="b-phone" placeholder="09xx xxx xxxx" />
+            <span class="form-error">Please enter a valid number.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="fg-pet">
+            <label>Pet's Name</label>
+            <input type="text" id="b-pet" placeholder="e.g. Toffee" />
+            <span class="form-error">Please enter your pet's name.</span>
+          </div>
+          <div class="form-group">
+            <label>Pet Type</label>
+            <select id="b-pettype">
+              <option value="">Select...</option>
+              <option>Dog</option><option>Cat</option>
+              <option>Bird</option><option>Rabbit</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="fg-service">
+            <label>Service</label>
+            <select id="b-service">
+              <option value="">Select service...</option>
+              <option>General Check-up</option><option>Vaccination</option>
+              <option>Dental Care</option><option>Grooming</option>
+              <option>Emergency Care</option><option>Other</option>
+            </select>
+            <span class="form-error">Please select a service.</span>
+          </div>
+          <div class="form-group" id="fg-date">
+            <label>Preferred Date</label>
+            <input type="date" id="b-date" />
+            <span class="form-error">Please choose a date.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <textarea id="b-notes" placeholder="Any special concerns or conditions we should know about..."></textarea>
+        </div>
+        <button class="btn-primary modal-submit" id="bookSubmit">Confirm Booking 🐾</button>
+      </div>
+      <div class="modal-success" id="bookingSuccess" style="display:none">
+        <div class="success-icon">🎉</div>
+        <h3>Booking Received!</h3>
+        <p>Thanks! We'll call you at <strong id="confirm-phone"></strong> to confirm your appointment for <strong id="confirm-pet"></strong>.<br><br>See you soon! 🐾</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ LOGIN MODAL ══════════ -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-label="Log In or Sign Up">
+    <div class="modal">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-icon">🐾</div>
+      <h2>Welcome Back!</h2>
+      <p class="modal-sub">Log in to access your Pet Portal, view records, and manage appointments.</p>
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login">Log In</div>
+        <div class="auth-tab" data-tab="signup">Sign Up</div>
+      </div>
+      <!-- Login -->
+      <div class="auth-panel active" id="panel-login">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com" /></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••" /></div>
+        <button class="btn-primary modal-submit">Log In</button>
+        <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--brown)"><a href="#" style="color:var(--red);font-weight:700">Forgot password?</a></p>
+      </div>
+      <!-- Sign Up -->
+      <div class="auth-panel" id="panel-signup">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Juan" /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="dela Cruz" /></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com" /></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="09xx xxx xxxx" /></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="At least 8 characters" /></div>
+        <button class="btn-primary modal-submit">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ DONATE MODAL ══════════ -->
+  <div class="modal-overlay" id="donateModal" role="dialog" aria-modal="true" aria-label="Donate">
+    <div class="modal">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-icon">💛</div>
+      <h2 id="donateTitle">Donate to a Cause</h2>
+      <p class="modal-sub" id="donateDesc">Every peso helps us provide care to animals in need.</p>
+      <div class="form-group">
+        <label>Choose Amount</label>
+        <div class="amount-grid">
+          <button class="amount-btn" data-val="50">₱50</button>
+          <button class="amount-btn" data-val="100">₱100</button>
+          <button class="amount-btn" data-val="250">₱250</button>
+          <button class="amount-btn" data-val="500">₱500</button>
+          <button class="amount-btn" data-val="1000">₱1,000</button>
+          <button class="amount-btn" data-val="2000">₱2,000</button>
+          <button class="amount-btn" data-val="5000">₱5,000</button>
+          <button class="amount-btn" data-val="custom">Custom</button>
+        </div>
+      </div>
+      <div class="form-group" id="customAmountGroup" style="display:none">
+        <label>Enter Amount (₱)</label>
+        <input type="number" id="customAmount" placeholder="e.g. 300" min="1" />
+      </div>
+      <div class="form-group"><label>Your Name <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label><input type="text" id="donorName" placeholder="Anonymous" /></div>
+      <div class="gcash-box">
+        <span class="gcash-label">Send via GCash</span>
+        <div class="gcash-num">0928 932 3922</div>
+        <div class="gcash-name">Barks &amp; Meows Veterinary Clinic</div>
+      </div>
+      <button class="btn-primary modal-submit" id="donateSubmit" style="margin-top:16px">I've Sent My Donation 💛</button>
+    </div>
+  </div>
+
+  <script>
+  /* ════════════════════════════════
+     HAMBURGER
+  ════════════════════════════════ */
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks     = document.getElementById('navLinks');
+  hamburgerBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', open);
+    hamburgerBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburgerBtn.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded', false);
+  }));
+  document.addEventListener('click', e => {
+    if (!hamburgerBtn.contains(e.target) && !navLinks.contains(e.target)) {
+      navLinks.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+    }
+  });
+
+  /* ════════════════════════════════
+     SCROLL REVEAL
+  ════════════════════════════════ */
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ════════════════════════════════
+     ACTIVE NAV HIGHLIGHT
+  ════════════════════════════════ */
+  const sections = document.querySelectorAll('section[id]');
+  const navAs    = document.querySelectorAll('.nav-links a[data-section]');
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navAs.forEach(a => a.classList.toggle('active', a.dataset.section === e.target.id));
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => sectionObserver.observe(s));
+
+  /* ════════════════════════════════
+     FLOATING BOOK BTN + BACK TO TOP
+  ════════════════════════════════ */
+  const fabBook = document.getElementById('fabBook');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    backTop.classList.toggle('visible', y > 400);
+    if (fabBook) fabBook.classList.toggle('hidden', y < 300);
+  });
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ════════════════════════════════
+     HOURS BAR — live open/closed
+  ════════════════════════════════ */
+  (function() {
+    const now = new Date();
+    const day = now.getDay(); // 0=Sun,1=Mon,...,6=Sat
+    const h   = now.getHours() + now.getMinutes() / 60;
+    const isSat = day === 6;
+    const isSun = day === 0;
+    const openH = 8, closeH = isSat ? 16 : 18;
+    const isOpen = !isSun && h >= openH && h < closeH;
+    const badge = document.getElementById('openBadge');
+    const statusEl = document.getElementById('hoursStatus');
+    if (isSun) {
+      badge.textContent = 'Closed Today';
+      badge.style.color = '#F87171';
+      badge.style.background = 'rgba(248,113,113,.1)';
+      badge.style.borderColor = 'rgba(248,113,113,.3)';
+      statusEl.textContent = 'Reopens Monday 8:00 AM';
+    } else if (!isOpen) {
+      badge.textContent = 'Closed Now';
+      badge.style.color = '#F87171';
+      badge.style.background = 'rgba(248,113,113,.1)';
+      badge.style.borderColor = 'rgba(248,113,113,.3)';
+    }
+    // Highlight today in hours table
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const rows = document.querySelectorAll('#hoursTable tr');
+    rows.forEach(r => { if (r.cells[0]?.textContent === days[day]) r.classList.add('today'); });
+  })();
+
+  /* ════════════════════════════════
+     MODAL ENGINE
+  ════════════════════════════════ */
+  function openModal(id) {
+    const m = document.getElementById(id);
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-close').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { document.querySelectorAll('.modal-overlay.open').forEach(m => { m.classList.remove('open'); document.body.style.overflow = ''; }); }
+  });
+
+  /* ── Booking ── */
+  function openBooking(service) {
+    document.getElementById('bookingSuccess').style.display = 'none';
+    document.getElementById('bookingForm').style.display = 'block';
+    if (service) document.getElementById('b-service').value = service;
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('b-date').min = today;
+    openModal('bookingModal');
+  }
+  ['heroBookBtn','ctaBookBtn','fabBook'].forEach(id => {
+    document.getElementById(id)?.addEventListener('click', () => openBooking(''));
+  });
+  document.getElementById('bookSubmit').addEventListener('click', () => {
+    let valid = true;
+    const checks = [
+      { id: 'b-name',    fg: 'fg-name',    test: v => v.trim().length > 1 },
+      { id: 'b-phone',   fg: 'fg-phone',   test: v => /^[0-9+\s\-()]{7,}$/.test(v) },
+      { id: 'b-pet',     fg: 'fg-pet',     test: v => v.trim().length > 0 },
+      { id: 'b-service', fg: 'fg-service', test: v => v !== '' },
+      { id: 'b-date',    fg: 'fg-date',    test: v => v !== '' },
+    ];
+    checks.forEach(c => {
+      const el = document.getElementById(c.id);
+      const fg = document.getElementById(c.fg);
+      const ok = c.test(el.value);
+      fg?.classList.toggle('has-error', !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) return;
+    document.getElementById('confirm-phone').textContent = document.getElementById('b-phone').value;
+    document.getElementById('confirm-pet').textContent   = document.getElementById('b-pet').value;
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('bookingSuccess').style.display = 'block';
+  });
+
+  /* ── Login ── */
+  document.getElementById('loginBtn').addEventListener('click', () => openModal('loginModal'));
+  document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ── Donate ── */
+  function openDonate(title, desc) {
+    document.getElementById('donateTitle').textContent = title || 'Support a Cause';
+    document.getElementById('donateDesc').textContent  = desc  || 'Every peso helps animals in need.';
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('customAmountGroup').style.display = 'none';
+    openModal('donateModal');
+  }
+  document.querySelectorAll('.amount-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('customAmountGroup').style.display = btn.dataset.val === 'custom' ? 'block' : 'none';
+    });
+  });
+  document.getElementById('donateSubmit').addEventListener('click', () => {
+    alert('Thank you for your generosity! 🐾💛\nPlease send your donation via GCash to 0928 932 3922\n(Barks & Meows Veterinary Clinic)');
+    closeModal('donateModal');
+  });
+
+  /* ════════════════════════════════
+     REVIEWS CAROUSEL
+  ════════════════════════════════ */
+  const ALL_REVIEWS = [
+    { name:'Maria Santos',     pet:'Shih Tzu owner',        avatar:'🧑‍🦱', bg:'#FDE8C8', stars:5, badge:'Regular Client',   text:"Dr. Karen is absolutely amazing! She remembered every detail about our Toffee from the last visit. The clinic smells clean and the staff are so warm. Highly recommended!" },
+    { name:'Jericho Lim',      pet:'Maine Coon owner',      avatar:'👨',    bg:'#D5EAF5', stars:5, badge:'New Client',       text:"Brought my cat Luna for the first time and I was blown away. Dr. Abegail explained everything patiently and even gave us a follow-up call the next day. Top-tier!" },
+    { name:'Trisha Villanueva',pet:'Aspin dog owner',       avatar:'👩‍🦰', bg:'#E8F5D5', stars:5, badge:'Emergency Visit',  text:"My dog Kiko ate something he shouldn't have at midnight. The emergency hotline picked up instantly and we were attended to in 20 minutes. They literally saved his life!" },
+    { name:'Paolo Cruz',       pet:'Beagle owner',          avatar:'🧔',    bg:'#F5D5E8', stars:4, badge:'Grooming Client',  text:"The grooming service is fantastic. Biscuit came out looking like a show dog! A little wait time but absolutely worth it. Will be back every month." },
+    { name:'Anna Reyes',       pet:'Persian cat owner',     avatar:'👩',    bg:'#D5F5EC', stars:5, badge:'Long-time Client', text:"Been coming here for 4 years and the quality never drops. The vets genuinely love animals — you can see it in how they handle your pets. Mochi always leaves happy!" },
+    { name:'Bong Dela Cruz',   pet:'Labrador owner',        avatar:'🧑',    bg:'#FFF3C8', stars:5, badge:'Vaccination',      text:"Super affordable vaccines without sacrificing quality. The nurse even helped me set up a vaccination schedule for the entire year. So convenient!" },
+    { name:'Celine Tan',       pet:'Ragdoll cat owner',     avatar:'👩‍🦳', bg:'#E8D5F5', stars:5, badge:'Dental Care',      text:"Snowball had severe tartar build-up and I was so worried. Dr. Karen walked me through the whole procedure and aftercare. Clean teeth, fresh breath — incredible!" },
+    { name:'Raffy Mendoza',    pet:'Golden Retriever owner', avatar:'👦',   bg:'#D5ECF5', stars:4, badge:'Check-up',         text:"Good, thorough check-up for our Goldie, Butterscotch. The vet found a small skin condition we didn't even notice. Caught early, treated quickly. Great attention to detail." },
+    { name:'Nena Aquino',      pet:'Pomeranian owner',      avatar:'👴',    bg:'#F5ECD5', stars:5, badge:'Regular Client',   text:"I drive 45 minutes just to come here — that's how good they are. My Pom Pumpkin has anxiety but the staff know exactly how to calm her down. A true gift." },
+  ];
+  const reviews = [...ALL_REVIEWS].sort(() => Math.random() - .5);
+  const track   = document.getElementById('reviewsTrack');
+  const dotsEl  = document.getElementById('reviewsDots');
+  const prevBtn = document.getElementById('reviewPrev');
+  const nextBtn = document.getElementById('reviewNext');
+  let currentPage = 0, totalPages = 0, perPage = 3;
+
+  function starsHTML(n) { return '★'.repeat(n) + '☆'.repeat(5-n); }
+  function getPerPage()  { return window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3; }
+
+  function buildReviews() {
+    perPage     = getPerPage();
+    totalPages  = Math.ceil(reviews.length / perPage);
+    currentPage = Math.min(currentPage, totalPages - 1);
+    track.innerHTML = reviews.map(r => `
+      <div class="review-card">
+        <div class="review-stars">${starsHTML(r.stars)}</div>
+        <span class="review-badge">${r.badge}</span>
+        <p class="review-text">${r.text}</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:${r.bg}">${r.avatar}</div>
+          <div><div class="review-name">${r.name}</div><div class="review-pet">${r.pet}</div></div>
+        </div>
+      </div>`).join('');
+    dotsEl.innerHTML = Array.from({length:totalPages},(_,i) =>
+      `<span class="${i===currentPage?'active':''}" data-page="${i}"></span>`).join('');
+    dotsEl.querySelectorAll('span').forEach(d => d.addEventListener('click', () => goToPage(+d.dataset.page)));
+    updateCarousel();
+  }
+  function updateCarousel() {
+    const card  = track.querySelector('.review-card');
+    const gap   = parseFloat(getComputedStyle(track).gap) || 24;
+    const w     = card ? card.offsetWidth + gap : 0;
+    track.style.transform = `translateX(-${currentPage * perPage * w}px)`;
+    dotsEl.querySelectorAll('span').forEach((d,i) => d.classList.toggle('active', i===currentPage));
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage >= totalPages - 1;
+  }
+  function goToPage(p) { currentPage = Math.max(0, Math.min(p, totalPages-1)); updateCarousel(); }
+  prevBtn.addEventListener('click', () => goToPage(currentPage-1));
+  nextBtn.addEventListener('click', () => goToPage(currentPage+1));
+  let resizeT; window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(buildReviews, 150); });
+  buildReviews();
+
+  /* ════════════════════════════════
+     DONATIONS
+  ════════════════════════════════ */
+  const ALL_CAMPAIGNS = [
+    { emoji:'🐕', title:'Rescued Street Dogs Medical Fund', desc:'Help cover surgery, vaccines, and recovery care for stray dogs rescued from local streets.', raised:48500, goal:80000, featured:true },
+    { emoji:'🐈', title:'Abandoned Cats Shelter Support',   desc:'Provide food, litter, and vet care for over 30 abandoned cats in our care facility.',    raised:22000, goal:40000, featured:false },
+    { emoji:'🐾', title:'Spay & Neuter Community Drive',    desc:'Fund free spay/neuter procedures for pets of low-income families in Tayug.',           raised:61000, goal:75000, featured:false },
+    { emoji:'💊', title:'Chronic Illness Pet Medication',   desc:'Support medications and monthly checkups for pets with diabetes, kidney disease, or arthritis.', raised:15800, goal:50000, featured:false },
+    { emoji:'🏠', title:'Foster Pet Home Kits',             desc:'Equip foster families with carriers, beds, bowls, and starter food packs.',               raised:9200,  goal:25000, featured:false },
+    { emoji:'🦮', title:'Senior Pet Comfort Care',          desc:'Fund joint supplements, dental procedures, and gentle end-of-life care for elderly animals.', raised:31400, goal:45000, featured:false },
+  ];
+  function formatPHP(n) { return '₱' + n.toLocaleString('en-PH'); }
+  const featured = ALL_CAMPAIGNS.find(c => c.featured);
+  const others   = [...ALL_CAMPAIGNS.filter(c => !c.featured)].sort(() => Math.random()-.5);
+  const selected = [featured, ...others.slice(0,2)];
+  const grid     = document.getElementById('donationsGrid');
+  grid.innerHTML  = selected.map(c => {
+    const pct = Math.round(c.raised/c.goal*100);
+    return `<div class="donation-card ${c.featured?'featured':''}">
+      ${c.featured?'<span class="donation-badge-top">Most Urgent</span>':''}
+      <div class="donation-emoji">${c.emoji}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <div class="donation-goal">
+        <div class="donation-goal-labels"><span class="raised">${formatPHP(c.raised)} raised</span><span class="goal">Goal: ${formatPHP(c.goal)}</span></div>
+        <div class="progress-bar"><div class="progress-fill" data-pct="${pct}"></div></div>
+        <span class="donation-pct">${pct}% funded</span>
+      </div>
+      <button class="btn-donate" onclick="openDonate('${c.title.replace(/'/g,"\\'")}','${c.desc.replace(/'/g,"\\'")}')">Donate Now 💛</button>
+    </div>`;
+  }).join('');
+
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.progress-fill').forEach(b => b.style.width = b.dataset.pct + '%');
+        e.target.querySelectorAll('.btn-donate').forEach((btn, i) => {
+          const c = selected[i];
+          btn.onclick = () => openDonate(c.title, c.desc);
+        });
+      }
+    });
+  }, { threshold: 0.2 }).observe(grid);
+
+  const totalR  = selected.reduce((s,c) => s+c.raised, 0);
+  const donors  = Math.floor(totalR/180) + Math.floor(Math.random()*40);
+  document.getElementById('totalRaised').textContent = formatPHP(totalR);
+  document.getElementById('totalDonors').textContent = donors.toLocaleString();
+  </script>
+</body>
+</html>
